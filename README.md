@@ -99,6 +99,7 @@ Yahoo Finance revises past data from time to time, so a new download can differ 
 | `us_shariah_funds/03_ramadan_vs_random_windows.py` | Same-year random-window test, fixed decision rule, results per fund |
 | `us_shariah_funds/04_split_at_2008.py` | Same test split at 2007/2008 for AMANX, AMAGX and SPY |
 | `us_shariah_funds/results/` | Output of the December 2026 run |
+| `paper/` | PDF of the paper (IIR Working Paper 2026-02, version 2) |
 | `requirements.txt` | Package versions used |
 
 ## Limitations

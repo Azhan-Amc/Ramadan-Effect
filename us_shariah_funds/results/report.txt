@@ -1,0 +1,19 @@
+RAMADAN vs RANDOM SAME-LENGTH WINDOWS
+draws=10000  placebo range=+/-177 days  seed=2026
+
+ticker      role  years  first_year_AH  avg_ramadan_ret_%  avg_placebo_ret_%  avg_excess_%  median_excess_%  hit_rate_beats_median  t_stat  p_value_one_sided  leave_one_out_worst_p  worst_p_when_dropping_AH
+ AMAGX     extra     34           1414              1.111              1.021         0.089            0.742                  0.559   0.096              0.459                  0.662                    1420.0
+ AMANX   PRIMARY     41           1407              0.400              0.816        -0.415            0.101                  0.512  -0.705              0.783                  0.860                    1425.0
+  HLAL   CONFIRM      7           1441             -0.762              1.768        -2.530           -4.900                  0.429  -1.173              0.907                  0.996                    1441.0
+  SPRE     extra      6           1442             -1.703              0.995        -2.699           -4.011                  0.167  -1.419              0.923                  0.982                    1444.0
+  SPUS   CONFIRM      7           1441             -1.333              1.859        -3.192           -5.944                  0.286  -1.242              0.939                  0.999                    1441.0
+  SPWO     extra      3           1445             -2.806              2.601        -5.408           -3.877                  0.000  -2.219                NaN                    NaN                       NaN
+   SPY reference     35           1413              0.888              0.973        -0.085            0.394                  0.571  -0.116              0.552                  0.668                    1428.0
+  UMMA     extra      5           1443             -2.499              1.322        -3.821           -4.457                  0.200  -1.614              0.960                    NaN                       NaN
+
+Rule 1  AMANX: excess -0.42%  p=0.7826  -> FAIL
+Rule 2  HLAL: excess -2.53% over 7 years -> FAIL
+Rule 2  SPUS: excess -3.19% over 7 years -> FAIL
+Info    AMANX leave-one-year-out worst p = 0.8602 (dropping 1425.0 AH)
+
+VERDICT: NOT CONFIRMED - do not deploy

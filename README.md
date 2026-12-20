@@ -4,7 +4,7 @@
 
 ## Paper
 
-Chowdhry, Mohammad Azhan (2026). *Did the Ramadan Effect Survive Its Own Discovery? Out-of-Sample Evidence from Turkey, Malaysia, Indonesia and the United States, 1990–2026.* Islamic Investment Research Working Paper No. 2026-02. https://doi.org/10.5281/zenodo.24328963
+Chowdhry, Mohammad Azhan (2026). *Did the Ramadan Effect Survive Its Own Discovery? Out-of-Sample Evidence from Turkey, Malaysia, Indonesia and the United States, 1987–2026.* Islamic Investment Research Working Paper No. 2026-02 (revised December 2026). https://doi.org/10.5281/zenodo.24328963
 
 - IIR page: https://islamicinvestmentresearch.com/paper.html?n=2026-02
 - Original study tested here: Białkowski, Etebari and Wisniewski (2012), "Fast profits: Investor sentiment and stock returns during Ramadan", *Journal of Banking & Finance*. SSRN: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1470048
@@ -23,6 +23,24 @@ The original study found that, in 14 Muslim-majority markets from 1989 to 2007, 
 - **It disappeared afterwards.** From 2008 on, Ramadan underperformed its random benchmark in every market tested.
 - **The US control shows nothing**, as expected for a market where Ramadan should not matter.
 - **Conclusion:** the Ramadan effect is an anomaly that vanished after its sample period. It should not be traded, and it does not justify a seasonal tilt in a Shariah-compliant equity portfolio.
+
+## Update (December 2026): US Shariah-compliant funds
+
+Version 2 of the paper adds a test on the funds a Muslim investor in North America would actually hold (folder `us_shariah_funds/`). Each Ramadan is compared with every window of the same length within about six months of it in the same year (10,000 random draws, seed 2026). The decision rule was fixed before running: Amana Income (AMANX) must show a positive excess with p < 0.05, and HLAL and SPUS must also be positive.
+
+| Series | Ramadans | Ramadan avg | Same-year random avg | Excess | One-sided p-value |
+| --- | --- | --- | --- | --- | --- |
+| AMANX (Amana Income) | 41 (1987–2026) | 0.40% | 0.82% | −0.42% | 0.78 |
+| AMAGX (Amana Growth) | 34 (1994–2026) | 1.11% | 1.02% | +0.09% | 0.46 |
+| HLAL | 7 (2020–2026) | −0.76% | 1.77% | −2.53% | 0.91 |
+| SPUS | 7 (2020–2026) | −1.33% | 1.86% | −3.19% | 0.94 |
+| SPY (conventional, reference) | 35 (1993–2026) | 0.89% | 0.97% | −0.08% | 0.55 |
+
+- **No effect in US Shariah-compliant funds.** The rule fails; with 41 Ramadans, any true effect is below about +0.6% per Ramadan.
+- **Same before/after-2008 pattern in the US.** Before 2008, Ramadan beat same-year windows in AMAGX (+3.28 points, p = 0.005) and SPY (+2.25, p = 0.011); from 2008 it trailed them in AMANX, AMAGX and SPY by about two points.
+- **Possible seasonal explanation.** 16 of the 20 Ramadans in 1989–2007 fell between November and April, the historically stronger half of the year; only 6 of the 19 in 2008–2026 did. Part of the pattern may be seasonal rather than religious. This is not tested here.
+
+Full results for every series (UMMA, SPRE and SPWO included) are in `us_shariah_funds/results/`.
 
 ## Method
 
@@ -56,6 +74,16 @@ python markets.py     # full-period result for each market
 python dates.py       # prints the Ramadan start and end dates used
 ```
 
+For the US Shariah funds test (run from inside `us_shariah_funds/`):
+
+```
+cd us_shariah_funds
+python 01_ramadan_dates.py              # Ramadan dates 1985-2026 (hijridate, Umm al-Qura)
+python 02_download_prices.py            # adjusted closes for AMANX, AMAGX, HLAL, SPUS, SPRE, UMMA, SPWO, SPY
+python 03_ramadan_vs_random_windows.py  # same-year random-window test and the decision rule
+python 04_split_at_2008.py              # the same test split at 2007/2008
+```
+
 Yahoo Finance revises past data from time to time, so a new download can differ slightly from the figures above.
 
 ## Files
@@ -66,6 +94,11 @@ Yahoo Finance revises past data from time to time, so a new download can differ 
 | `split.py` | The main test: each market and the pooled average, split into 1989–2007 and 2008–2026 |
 | `backtest.py` | The same test on SPY, as a control |
 | `markets.py` | The test over each market's full history. It also tries Saudi Arabia (`^TASI.SR`), which is not part of the paper's sample |
+| `us_shariah_funds/01_ramadan_dates.py` | Ramadan dates 1985–2026 for the US funds test |
+| `us_shariah_funds/02_download_prices.py` | Downloads adjusted closes for the US Shariah funds and SPY |
+| `us_shariah_funds/03_ramadan_vs_random_windows.py` | Same-year random-window test, fixed decision rule, results per fund |
+| `us_shariah_funds/04_split_at_2008.py` | Same test split at 2007/2008 for AMANX, AMAGX and SPY |
+| `us_shariah_funds/results/` | Output of the December 2026 run |
 | `requirements.txt` | Package versions used |
 
 ## Limitations
